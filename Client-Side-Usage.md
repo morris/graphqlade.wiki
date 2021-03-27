@@ -1,5 +1,3 @@
-# Client-Side Usage
-
 ## Workflow
 
 ### 1. Install Dependencies
