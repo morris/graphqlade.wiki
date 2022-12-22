@@ -22,9 +22,7 @@ type Query {
 
 Create a `gql2ts.mjs` script:
 
-```ts
-import { dirname } from "path";
-import { fileURLToPath } from "url";
+```js
 import { gql2ts } from "graphqlade";
 
 gql2ts({ server: true });
@@ -35,7 +33,7 @@ Type completion/IntelliSense should be available.
 
 Add an entry under `scripts` of your `package.json`:
 
-```js
+```json
 {
   "scripts": {
     "gql2ts": "node gql2ts.mjs"
@@ -53,7 +51,7 @@ Add an entry under `scripts` of your `package.json`:
 Technically optional, but you will almost always need a GraphQL context class (instantiated per request):
 
 ```ts
-# src/MyContext.ts
+// src/MyContext.ts
 
 class MyContext {
   constructor(public headers: IncomingHttpHeaders) {}
@@ -68,7 +66,7 @@ You can now write resolvers for any GraphQL types using the generated
 For example:
 
 ```ts
-# src/resolvers.ts
+// src/resolvers.ts
 
 import { Resolvers } from "./generated/schema";
 import { MyContext } from "./MyContext";
@@ -85,7 +83,7 @@ export const resolvers: Resolvers<MyContext> = {
 ## 7. Set up server
 
 ```ts
-# src/start.ts
+// src/start.ts
 
 import { GraphQLServer } from "graphqlade";
 import { MyContext } from "./MyContext";
