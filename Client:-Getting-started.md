@@ -39,7 +39,7 @@ Type completion/IntelliSense should be available.
 
 Add an entry under `scripts` of your `package.json`:
 
-```js
+```json
 {
   "scripts": {
     "gql2ts": "node gql2ts.mjs"
