@@ -48,12 +48,9 @@ Add an entry under `scripts` of your `package.json`:
 - `npm run gql2ts`
 - OR `npm run gql2ts -- --watch`
 
-## 5. Implement resolvers
+## 5. Define context
 
-You can now write resolvers for any GraphQL types using the generated
-`Resolvers<TContext>` interface for type-safety and type-inference.
-
-First, define a context class (technically optional but you will need it):
+Technically optional, but you will almost always need a GraphQL context class (instantiated per request):
 
 ```ts
 # src/MyContext.ts
@@ -62,6 +59,11 @@ class MyContext {
   constructor(public headers: IncomingHttpHeaders) {}
 }
 ```
+
+## 6. Implement resolvers
+
+You can now write resolvers for any GraphQL types using the generated
+`Resolvers<TContext>` interface for type-safety and type-inference.
 
 For example:
 
@@ -80,10 +82,10 @@ export const resolvers: Resolvers<MyContext> = {
 };
 ```
 
-## 6. Set up server
+## 7. Set up server
 
 ```ts
-# src/main.ts
+# src/start.ts
 
 import { GraphQLServer } from "graphqlade";
 import { MyContext } from "./MyContext";
@@ -109,7 +111,17 @@ app.listen(3000);
 Koa is also supported via `gqlServer.http.koaHandler()`.
 Other frameworks may call `gqlServer.http.execute(req)` and use the result to form an HTTP response.
 
-## 7. Iterate on schema and resolvers
+## 8. Start server
+
+For example:
+
+```sh
+npx ts-node src/start.ts
+```
+
+For actual deployments you'll want to follow TypeScript/Node.js best practices, depending on your web server framework.
+
+## 9. Iterate on schema and resolvers
 
 - Changes to your schema will be reflected in generated types.
 - Adjust implementation to fulfill resolver interfaces.
