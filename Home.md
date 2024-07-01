@@ -1,3 +1,1 @@
-Welcome to the GraphQLade Wiki!
-
-**Use the menu on the right to find guides and documentation.**
+[morris.github.io/graphqlade/](https://morris.github.io/graphqlade/)
